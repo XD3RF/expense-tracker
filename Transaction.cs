@@ -8,7 +8,7 @@ public class Transaction
     public string Description { get; private set; }
     public DateTime Date { get; private set; }
 
-    public Transaction(int id,TransactionType type, Category category, decimal amount,string description, DateTime date)
+    public Transaction(int id, TransactionType type, Category category, decimal amount, string description, DateTime date)
     {
         Id = id;
         Type = type;
@@ -20,18 +20,25 @@ public class Transaction
 
     public override string ToString()
     {
+        string sign = "";
         switch (Type)
         {
             case TransactionType.Income:
-            return $"[{Id}] {Date:dd.MM.yy} | {Type,-8} | {Category,-16} | Amount: +{Amount,-15:C} Description: {Description}";
+                sign = "+";
+                break;
 
 
             case TransactionType.Expense:
-            return  $"[{Id}] {Date:dd.MM.yy} | {Type,-8} | {Category,-16} | Amount: -{Amount,-15:C} Description: {Description}";
+                sign = "-";
+                break;
 
             default:
-            return "";
+                return "";
         }
+
+        string amountText = $"{sign}{Amount:C}";
+
+        return $"{"[" + Id + "]",-4} {Date,-8:dd.MM.yy} | {Type.ToString(),-8} | {Category.ToString(),-16} | {amountText,14} | {Description}";
 
     }
 
