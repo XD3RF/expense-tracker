@@ -3,7 +3,10 @@
 public class Tracker
 {
 
-
+    public Tracker(List<Transaction> transactions)
+    {
+        _transactions = transactions.ToList();
+    }
 
 
 
@@ -11,7 +14,7 @@ public class Tracker
     {
         return _transactions.ToList();
     }
-    private List<Transaction> _transactions = new List<Transaction>();
+    private List<Transaction> _transactions;
 
     public void Add(TransactionType type, Category category, decimal amount, string description, DateTime date)
     {
@@ -62,6 +65,8 @@ public class Tracker
 
         return incomeAmount - expenseAmount;
     }
+
+
 
 
 
