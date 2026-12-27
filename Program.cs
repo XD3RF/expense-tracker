@@ -1,4 +1,5 @@
 ﻿
+
 DataStore dataStore = new DataStore();
 Tracker tracker = new Tracker(dataStore.Load());
 
@@ -15,6 +16,7 @@ do
     Console.WriteLine("2.Show all entries");
     Console.WriteLine("3.Delete entry");
     Console.WriteLine("4.Show balance");
+    Console.WriteLine("5.Monthly summary");
     Console.WriteLine("0.Exit");
     userInput = Console.ReadLine();
     if (string.IsNullOrWhiteSpace(userInput))
@@ -52,6 +54,11 @@ do
             break;
         case 4:
             ShowBalance(tracker);
+            Console.WriteLine("Press any key to continue...");
+            Console.ReadKey();
+            break;
+        case 5:
+            ShowMonthlySummary(tracker);
             Console.WriteLine("Press any key to continue...");
             Console.ReadKey();
             break;
@@ -191,7 +198,7 @@ static void AddEntry(Tracker tracker)
     if (description == "0") return;
 
     do
-    {   
+    {
         Console.Clear();
         Console.WriteLine("Confirm your choices: ");
         Console.WriteLine($"Type: {type}");
@@ -382,10 +389,55 @@ static bool ReadYesNo()
     }
 }
 
+static int ReadYear()
+{
+    string? input;
+    bool isValid = false;
+    int year;
+    do
+    {
+        input = Console.ReadLine();
+
+        isValid = int.TryParse(input, out year) && year >= 2000;
+        if (!isValid)
+            Console.WriteLine("Invalid input. Try again.");
+
+
+    } while (!isValid);
+
+    return year;
+}
+
 static void ShowStep(string title)
 {
 
     Console.Clear();
     Console.WriteLine($"=== Add entry: {title} ===");
+
+}
+
+static void ShowMonthlySummary(Tracker tracker)
+{
+    Console.WriteLine("Enter a month (1-12. or '0' to exit): ");
+    int month = ReadChoice(12);
+    if (month == 0)
+        return;
+
+    Console.WriteLine("Enter a year: ");
+    int year = ReadYear();
+    Dictionary<Category, decimal> summary = tracker.MonthlySummary(month, year);
+    if (!summary.Any())
+    {
+        Console.WriteLine("No expenses in this period");
+        return;
+    }
+    var orderedSummary = summary.OrderByDescending(p => p.Value);
+
+    foreach (var pair in orderedSummary)
+    {
+        Console.WriteLine($"{pair.Key,-16} {pair.Value,12:C}");
+    }
+    decimal sum = summary.Values.Sum();
+    Console.WriteLine($"\nTotal expenses value: {sum:C}");
 
 }

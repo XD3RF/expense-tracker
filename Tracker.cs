@@ -65,6 +65,17 @@ public class Tracker
 
         return incomeAmount - expenseAmount;
     }
+    public Dictionary<Category, decimal> MonthlySummary(int month, int year)
+    {
+        var expenses = _transactions.Where(x => x.Type == TransactionType.Expense &&
+        x.Date.Year == year &&
+        x.Date.Month == month);
+        var groups = expenses.GroupBy(x => x.Category);
+        var entries = groups.ToDictionary(g => g.Key, g => g.Sum(t => t.Amount));
+        return entries;
+
+
+    }
 
 
 
