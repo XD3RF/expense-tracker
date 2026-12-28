@@ -1,7 +1,7 @@
 ﻿
 
-DataStore dataStore = new DataStore();
-Tracker tracker = new Tracker(dataStore.Load());
+
+Tracker tracker = new Tracker(new DataStore());
 
 string? userInput;
 int option = -1;
@@ -64,8 +64,6 @@ do
             break;
         case 0:
             Console.WriteLine("Bye!");
-            dataStore.Save(tracker.GetAll());
-
             break;
 
         default:

@@ -1,12 +1,19 @@
 
 
+
 public class Tracker
 {
+    private readonly DataStore _store;
 
-    public Tracker(List<Transaction> transactions)
+    private List<Transaction> _transactions;
+
+    public Tracker(DataStore store)
     {
-        _transactions = transactions.ToList();
+        _store = store;
+        _transactions = _store.Load();
     }
+
+
 
 
 
@@ -14,7 +21,6 @@ public class Tracker
     {
         return _transactions.ToList();
     }
-    private List<Transaction> _transactions;
 
     public void Add(TransactionType type, Category category, decimal amount, string description, DateTime date)
     {
@@ -30,6 +36,7 @@ public class Tracker
         Transaction transaction = new Transaction(id, type, category, amount, description, date);
 
         _transactions.Add(transaction);
+        _store.Save(_transactions);
 
     }
 
@@ -45,6 +52,7 @@ public class Tracker
         else
         {
             _transactions.Remove(found);
+            _store.Save(_transactions);
             return true;
         }
     }
