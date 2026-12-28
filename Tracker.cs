@@ -3,13 +3,13 @@
 
 public class Tracker
 {
-    private readonly DataStore _store;
+    private readonly IDataStore _store;
 
     private List<Transaction> _transactions;
 
-    public Tracker(DataStore store)
+    public Tracker(IDataStore istore)
     {
-        _store = store;
+        _store = istore;
         _transactions = _store.Load();
     }
 

@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-public class DataStore
+public class DataStore : IDataStore
 {
 
     private string filePath = "transactions.json";
