@@ -47,7 +47,7 @@ dotnet test Tracker.Tests
 - `DataStore` - implementation of `IDataStore`, saves and loads entries from a JSON file
 - `Program.cs` - the console menu and user input
 - `Tracker.Tests` - unit tests
-    - `FakeDataStore` - in-memory implementation of `IDataStore` used in tests
+- `FakeDataStore` - in-memory implementation of `IDataStore` used in tests
 
 ## Roadmap
 - Web API with ASP.NET Core and SQLite
