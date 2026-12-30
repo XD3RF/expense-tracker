@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Tracker.Tests/Tracker.Tests.csproj" />
+  <Project Path="TrackerWydatkow.csproj" />
+</Solution>
