@@ -10,6 +10,11 @@ public class Transaction
 
     public Transaction(int id, TransactionType type, Category category, decimal amount, string description, DateTime date)
     {
+        if (amount <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(amount),"Amount cannot be less or equal to 0.");
+        }
+
         Id = id;
         Type = type;
         Category = category;
